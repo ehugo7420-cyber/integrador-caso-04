@@ -61,6 +61,3 @@ flowchart TD
 
 Al terminar de construir, el archivo `flujo/versiones.md` lista las versiones de cada pieza, igual que la ficha de `5-herramientas.md`.
 
-## Video
-
-Video de 2 minutos: [pendiente, se agrega la liga al terminar]
