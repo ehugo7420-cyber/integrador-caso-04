@@ -1,0 +1,1177 @@
+{
+  "name": "Flujo 1 - Trabajo terminado",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Trabajo terminado",
+        "formDescription": "escribe el folio de la orden que ya quedó lista",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "folio",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "17fb8a99-76f8-4531-b25b-94898ff2e967",
+      "name": "Trabajo terminado",
+      "webhookId": "03d7f9b4-e470-4920-bc32-5f19a5effa2e"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c28aea96-eefa-43b3-be49-4b909fdad2df",
+              "leftValue": "={{ $json.folio }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "3335fbf1-dff8-4b59-b78a-12cef41dfc4c",
+      "name": "¿Existe el folio?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "8c21df56-02ad-4533-8a54-cc984bb00505",
+              "leftValue": "={{ $json.estado }}",
+              "rightValue": "Terminado",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        640,
+        -128
+      ],
+      "id": "13441128-1a29-4109-bb8f-8f25744890b9",
+      "name": "¿Aún no se avisa?"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs",
+          "mode": "list",
+          "cachedResultName": "Taller Llave y Media",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Ordenes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "folio",
+              "lookupValue": "={{ $json.folio }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "12834de0-8a83-4da3-a509-0e7ed232a135",
+      "name": "obtener fila(s)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FisKBVuxVEn7JMXP",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs",
+          "mode": "list",
+          "cachedResultName": "Taller Llave y Media",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 41240404,
+          "mode": "list",
+          "cachedResultName": "Lineas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit#gid=41240404"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "folio ",
+              "lookupValue": "={{ $('Trabajo terminado').item.json.folio }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        864,
+        -224
+      ],
+      "id": "83dc8686-36cf-4eac-b70f-261fe4d4aa92",
+      "name": "Leer linea",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FisKBVuxVEn7JMXP",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5cd6f058-c8ce-4727-bbe0-c0f78e926eb8",
+              "name": "importe",
+              "value": "={{ Number($json.cantidad) * Number($json.precio_unitario) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1072,
+        -224
+      ],
+      "id": "64e99cb4-2164-4a0a-85fc-65adf1402fcb",
+      "name": "Importe por linea"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "88c8b754-f37f-4647-a17a-beeb0243f192",
+              "name": "refaccion",
+              "value": "={{ String($json.tipo).trim() === 'refaccion' ? Number($json.importe) : 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "25b810a0-2f29-4d97-af89-9c55decc2139",
+              "name": "mano_obra",
+              "value": "={{ String($json.tipo).trim() === 'mano de obra' ? Number($json.importe) : 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "a9d786ad-3337-43b6-854d-89bd29a98692",
+              "name": "linea",
+              "value": "={{ $json.descripcion + ' (' + $json.cantidad + ' x $' + $json.precio_unitario + ') = $' + $json.importe }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1312,
+        -224
+      ],
+      "id": "09d320d3-b37d-4a45-a1d1-3d6f481481bb",
+      "name": "Separar por tipo"
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "sum",
+              "field": "refaccion"
+            },
+            {
+              "aggregation": "sum",
+              "field": "mano_obra"
+            },
+            {
+              "aggregation": "concatenate",
+              "field": "linea",
+              "separateBy": "\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        1536,
+        -224
+      ],
+      "id": "62411101-c0c4-4822-8cb2-d50c787bd78b",
+      "name": "Sumar importe"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7dc42512-8145-443e-b811-d891aa41e8d9",
+              "name": "folio",
+              "value": "={{ $('Trabajo terminado').first().json.folio }}",
+              "type": "string"
+            },
+            {
+              "id": "1fabb64d-5d81-4a74-bf62-7aca71b22073",
+              "name": "=cliente",
+              "value": "={{ $('obtener fila(s)').first().json.cliente }}",
+              "type": "string"
+            },
+            {
+              "id": "6838e83a-69ad-4328-b687-ce4ec32bfd6b",
+              "name": "correo",
+              "value": "={{ $('obtener fila(s)').first().json.correo }}",
+              "type": "string"
+            },
+            {
+              "id": "db41feb8-abfd-4077-a8b9-d96e01dee6bf",
+              "name": "refacciones",
+              "value": "={{ $json.sum_refaccion }}",
+              "type": "number"
+            },
+            {
+              "id": "e495360d-d005-4cf5-b6b8-2e13d3348943",
+              "name": "mano_obra",
+              "value": "={{ $json.sum_mano_obra }}",
+              "type": "number"
+            },
+            {
+              "id": "5213b828-b191-4471-8c1f-0f868f499cbd",
+              "name": "iva",
+              "value": "={{ Math.round($json.sum_refaccion * 0.16 * 100) / 100 }}",
+              "type": "number"
+            },
+            {
+              "id": "598930e9-a4eb-4985-9a9f-309e257175c1",
+              "name": "total",
+              "value": "={{ Math.round(($json.sum_refaccion * 1.16 + $json.sum_mano_obra) * 100) / 100 }}",
+              "type": "number"
+            },
+            {
+              "id": "72a7ed7b-8c0b-4d77-98c1-b426c5894716",
+              "name": "lineas",
+              "value": "={{ $json.concatenated_linea }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1760,
+        -224
+      ],
+      "id": "b788a099-9d8b-46be-8246-1bfca3db0992",
+      "name": "Calcula cuenta"
+    },
+    {
+      "parameters": {
+        "operation": "copy",
+        "fileId": {
+          "__rl": true,
+          "value": "13ColP654s6TaJgYzbPOulOGzUTSdXqgCUg3HIiKAMiQ",
+          "mode": "list",
+          "cachedResultName": "Plantilla nota Llave y Media",
+          "cachedResultUrl": "https://docs.google.com/document/d/13ColP654s6TaJgYzbPOulOGzUTSdXqgCUg3HIiKAMiQ/edit?usp=drivesdk"
+        },
+        "name": "=Nota {{ $json.folio }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2208,
+        -384
+      ],
+      "id": "c78b7fb2-f015-4e2d-bd69-8d7ae6843fd6",
+      "name": "Copiar plantilla",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "itZo3aBIXseiWQe7",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "replaceAll",
+              "text": "[FOLIO]",
+              "replaceText": "={{ $('Calcula cuenta').first().json.folio }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[FECHA]",
+              "replaceText": "={{ $now.format('dd/LL/yyyy') }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[CLIENTE]",
+              "replaceText": "={{ $('Calcula cuenta').first().json.cliente }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[LINEAS]",
+              "replaceText": "={{ $('Calcula cuenta').first().json.lineas }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[REFACCIONES]",
+              "replaceText": "={{ Number($('Calcula cuenta').first().json.refacciones).toFixed(2) }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[MANO_OBRA]",
+              "replaceText": "={{ Number($('Calcula cuenta').first().json.mano_obra).toFixed(2) }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[IVA]",
+              "replaceText": "={{ Number($('Calcula cuenta').first().json.iva).toFixed(2) }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[TOTAL]",
+              "replaceText": "={{ Number($('Calcula cuenta').first().json.total).toFixed(2) }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        2400,
+        -384
+      ],
+      "id": "dd3b8330-799e-4f8e-b780-8f22c3487432",
+      "name": "Llenar nota",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "5TDzv5RVWq89OnZy",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $('Copiar plantilla').first().json.id }}",
+          "mode": "id"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "application/pdf"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2640,
+        -384
+      ],
+      "id": "ea689384-f41a-4fcf-95ef-4757fb2eeb36",
+      "name": "Convertir a PDF",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "itZo3aBIXseiWQe7",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Calcula cuenta').first().json.correo }}",
+        "subject": "={{ 'Su vehículo está listo - Nota ' + $('Calcula cuenta').first().json.folio }}",
+        "emailType": "text",
+        "message": "={{ 'Hola ' + $('Calcula cuenta').first().json.cliente + ', su vehículo ya está listo. Le enviamos adjunta su nota de servicio por un total de $' + Number($('Calcula cuenta').first().json.total).toFixed(2) + '. Lo esperamos en Llave y Media para que pase por él.' }}",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2832,
+        -384
+      ],
+      "id": "37e8b845-0730-4136-91f6-c85c3166b618",
+      "name": "Enviar nota",
+      "webhookId": "72add47f-3ec2-45bc-9359-0428dc9e7f7a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "FROFMPhGBWwyR05k",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs",
+          "mode": "list",
+          "cachedResultName": "Taller Llave y Media",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Ordenes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "folio": "={{ $('Calcula cuenta').first().json.folio }}",
+            "estado": "Avisado",
+            "fecha_aviso": "={{ $now.format('yyyy-LL-dd') }}"
+          },
+          "matchingColumns": [
+            "folio"
+          ],
+          "schema": [
+            {
+              "id": "folio",
+              "displayName": "folio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cliente",
+              "displayName": "cliente",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "correo",
+              "displayName": "correo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "fecha_aviso",
+              "displayName": "fecha_aviso",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3056,
+        -384
+      ],
+      "id": "31656e80-268a-4156-9a72-1d56bf185ae6",
+      "name": "Marcar avisado",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FisKBVuxVEn7JMXP",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs",
+          "mode": "list",
+          "cachedResultName": "Taller Llave y Media",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 888543724,
+          "mode": "list",
+          "cachedResultName": "Registro",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit#gid=888543724"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $now.format('yyyy-LL-dd HH:mm') }}",
+            "folio ": "={{ $('Calcula cuenta').first().json.folio }}",
+            "resultado": "Nota enviada",
+            "detalle": "={{ 'Total $' + Number($('Calcula cuenta').first().json.total).toFixed(2) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "folio ",
+              "displayName": "folio ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resultado",
+              "displayName": "resultado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "detalle",
+              "displayName": "detalle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3296,
+        -384
+      ],
+      "id": "7c4da621-592e-4504-b3b9-2ba0c7dfce5d",
+      "name": "Registrar resultados",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FisKBVuxVEn7JMXP",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs",
+          "mode": "list",
+          "cachedResultName": "Taller Llave y Media",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 888543724,
+          "mode": "list",
+          "cachedResultName": "Registro",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit#gid=888543724"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $now.format('yyyy-LL-dd HH:mm') }}",
+            "folio ": "={{ $('Trabajo terminado').first().json.folio }}",
+            "resultado": "Error",
+            "detalle": "Folio no encontrado"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "folio ",
+              "displayName": "folio ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resultado",
+              "displayName": "resultado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "detalle",
+              "displayName": "detalle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        144
+      ],
+      "id": "3e9f7056-f45a-422c-bfe0-576da85dbe59",
+      "name": "Error: folio no existe",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FisKBVuxVEn7JMXP",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs",
+          "mode": "list",
+          "cachedResultName": "Taller Llave y Media",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 888543724,
+          "mode": "list",
+          "cachedResultName": "Registro",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit#gid=888543724"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $now.format('yyyy-LL-dd HH:mm') }}",
+            "folio ": "={{ $('Trabajo terminado').first().json.folio }}",
+            "resultado": "Duplicado",
+            "detalle": "La orden ya se avisó antes"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "folio ",
+              "displayName": "folio ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resultado",
+              "displayName": "resultado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "detalle",
+              "displayName": "detalle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        864,
+        -32
+      ],
+      "id": "d8292733-ec14-40b8-83c1-80ac039a8dea",
+      "name": "Error: ya avisada",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FisKBVuxVEn7JMXP",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs",
+          "mode": "list",
+          "cachedResultName": "Taller Llave y Media",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 888543724,
+          "mode": "list",
+          "cachedResultName": "Registro",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit#gid=888543724"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $now.format('yyyy-LL-dd HH:mm') }}",
+            "folio ": "={{ $('Trabajo terminado').first().json.folio }}",
+            "resultado": "Error",
+            "detalle": "Cliente sin correo o sin materiales"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "folio ",
+              "displayName": "folio ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resultado",
+              "displayName": "resultado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "detalle",
+              "displayName": "detalle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2208,
+        0
+      ],
+      "id": "9e6ff521-78c0-4d58-a0cd-cb37f91c920f",
+      "name": "Error: Dato incompleto",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FisKBVuxVEn7JMXP",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "6ba842d7-7dcd-4605-ab59-49f1acbbbd2e",
+              "leftValue": "={{ $json.correo }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "6f663f45-8c30-45d5-8ef0-862678fce303",
+              "leftValue": "={{ $json.total }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1968,
+        -224
+      ],
+      "id": "23b24afc-64d0-4db7-a99f-a659b1d4a030",
+      "name": "¿Datos completos?"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Trabajo terminado": {
+      "main": [
+        [
+          {
+            "node": "obtener fila(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Existe el folio?": {
+      "main": [
+        [
+          {
+            "node": "¿Aún no se avisa?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error: folio no existe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "obtener fila(s)": {
+      "main": [
+        [
+          {
+            "node": "¿Existe el folio?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Aún no se avisa?": {
+      "main": [
+        [
+          {
+            "node": "Leer linea",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error: ya avisada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer linea": {
+      "main": [
+        [
+          {
+            "node": "Importe por linea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Importe por linea": {
+      "main": [
+        [
+          {
+            "node": "Separar por tipo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Separar por tipo": {
+      "main": [
+        [
+          {
+            "node": "Sumar importe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sumar importe": {
+      "main": [
+        [
+          {
+            "node": "Calcula cuenta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcula cuenta": {
+      "main": [
+        [
+          {
+            "node": "¿Datos completos?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Copiar plantilla": {
+      "main": [
+        [
+          {
+            "node": "Llenar nota",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convertir a PDF": {
+      "main": [
+        [
+          {
+            "node": "Enviar nota",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Llenar nota": {
+      "main": [
+        [
+          {
+            "node": "Convertir a PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar nota": {
+      "main": [
+        [
+          {
+            "node": "Marcar avisado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcar avisado": {
+      "main": [
+        [
+          {
+            "node": "Registrar resultados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Datos completos?": {
+      "main": [
+        [
+          {
+            "node": "Copiar plantilla",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error: Dato incompleto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "be0dc7a1-84eb-4c8e-a0f4-9ba672496868",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4b7d9f56c440a92cac45b7016cbab9e2af6eb55feba6b29d71ccceec3c27a220"
+  },
+  "nodeGroups": [],
+  "id": "GocInn3zitrOeWxj",
+  "tags": []
+}

@@ -1,0 +1,375 @@
+{
+  "name": "Flujo 2 - Recordatorio 3 días",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -464,
+        64
+      ],
+      "id": "3c351816-1095-49ab-8b46-5eecc5c93c06",
+      "name": "Cada día 9:00"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs",
+          "mode": "list",
+          "cachedResultName": "Taller Llave y Media",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Ordenes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -240,
+        64
+      ],
+      "id": "c721576a-4c36-444b-a471-0919fe614bae",
+      "name": "Leer órdenes avisadas",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FisKBVuxVEn7JMXP",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-3dias",
+              "leftValue": "={{ $now.diff(DateTime.fromISO($json.fecha_aviso), 'days').days }}",
+              "rightValue": 3,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -16,
+        64
+      ],
+      "id": "545c3e6c-f4b9-432b-8349-0acbddaf61bd",
+      "name": "¿Pasaron 3 días?"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.correo }}",
+        "subject": "={{ 'Su vehículo lo está esperando - Nota ' + $json.folio }}",
+        "emailType": "text",
+        "message": "={{ 'Hola ' + $json.cliente + ', le recordamos que su vehículo ya está listo desde hace unos días. Le pedimos pasar por él y cubrir el adeudo de su nota ' + $json.folio + '. Lo esperamos en Llave y Media.' }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        -32
+      ],
+      "id": "45f0847f-8d21-4fc8-8335-5d021a43142b",
+      "name": "Enviar recordatorio",
+      "webhookId": "09834fa1-ac75-4832-a153-1ce8a2429f88",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "FROFMPhGBWwyR05k",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs",
+          "mode": "list",
+          "cachedResultName": "Taller Llave y Media",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Ordenes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "folio": "={{ $('Leer órdenes avisadas').item.json.folio }}",
+            "estado": "Recordado"
+          },
+          "matchingColumns": [
+            "folio"
+          ],
+          "schema": [
+            {
+              "id": "folio",
+              "displayName": "folio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cliente",
+              "displayName": "cliente",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "correo",
+              "displayName": "correo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fecha_aviso",
+              "displayName": "fecha_aviso",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        432,
+        -32
+      ],
+      "id": "491c5475-99db-4cca-a3ca-1477e67d5e09",
+      "name": "Marcar Recordado",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FisKBVuxVEn7JMXP",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs",
+          "mode": "list",
+          "cachedResultName": "Taller Llave y Media",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 888543724,
+          "mode": "list",
+          "cachedResultName": "Registro",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Uhz004FodP8mGmsPhqmpixYHNvw9iA6g1cabQG_AxWs/edit#gid=888543724"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $now.format('yyyy-LL-dd HH:mm') }}",
+            "folio ": "={{ $('Leer órdenes avisadas').item.json.folio }}",
+            "resultado": "Recordatorio",
+            "detalle": "Pasaron 3 días o más sin recoger"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "folio ",
+              "displayName": "folio ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resultado",
+              "displayName": "resultado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "detalle",
+              "displayName": "detalle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        656,
+        -32
+      ],
+      "id": "d9b0b276-32f6-4eb7-9017-05ee080a1851",
+      "name": "Registrar recordatorio",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FisKBVuxVEn7JMXP",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cada día 9:00": {
+      "main": [
+        [
+          {
+            "node": "Leer órdenes avisadas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer órdenes avisadas": {
+      "main": [
+        [
+          {
+            "node": "¿Pasaron 3 días?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Pasaron 3 días?": {
+      "main": [
+        [
+          {
+            "node": "Enviar recordatorio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar recordatorio": {
+      "main": [
+        [
+          {
+            "node": "Marcar Recordado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcar Recordado": {
+      "main": [
+        [
+          {
+            "node": "Registrar recordatorio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5e690005-316d-408a-a101-cab730f26829",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4b7d9f56c440a92cac45b7016cbab9e2af6eb55feba6b29d71ccceec3c27a220"
+  },
+  "nodeGroups": [],
+  "id": "jQzdVvGun3jJ910d",
+  "tags": []
+}
