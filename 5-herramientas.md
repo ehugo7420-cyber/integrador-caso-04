@@ -25,12 +25,20 @@ Calificación del 1 al 5, multiplicada por el peso.
 
 ## 2. Ficha del stack
 
+Las versiones de los nodos se leyeron en los archivos exportados `flujo-1.json` y `flujo-2.json` (campo `typeVersion`). La versión de n8n Cloud se leyó en la propia herramienta.
+
 | Pieza | Tipo | Versión exacta | Qué hace en mi proyecto | Qué otra opción descarté y por qué |
 |---|---|---|---|---|
-| n8n Cloud | Herramienta sin código | [completar: se lee en la propia herramienta] | Recibe el formulario, calcula la cuenta, genera la nota y manda los correos | Make: no trae formulario y revisa cada 15 min como mínimo |
-| Google Sheets | Servicio o API | [completar] | Guarda las órdenes, sus materiales y su estado | Excel en OneDrive: ya usamos cuenta de Google para el correo |
-| Gmail | Servicio o API | [completar] | Envía la nota en PDF y el recordatorio al cliente | Telegram: el cliente del taller usa correo y la nota va adjunta |
-| Generador de PDF | [completar al construir] | [completar] | Convierte la nota en un archivo PDF con materiales y costos | [completar al construir] |
+| n8n Cloud | Herramienta sin código | [completar: se lee en Información → Acerca de n8n] | Ejecuta los dos flujos en la nube | Make: no trae formulario y revisa cada 15 min como mínimo |
+| Formulario de n8n (Form Trigger) | Nodo de n8n | 2.8 | Recibe el folio cuando el mecánico termina el trabajo | Google Forms: habría que armar y conectar un formulario aparte |
+| Google Sheets | Nodo de n8n | 4.7 (flujo 1) y 4.5 (flujo 2) | Lee las órdenes y sus líneas, y guarda el estado y el registro | Excel en OneDrive: ya se usa una cuenta de Google para el correo |
+| Google Docs | Nodo de n8n | 2 | Llena la plantilla de la nota con los datos de la orden | Armar el PDF con código propio: se evitó para no escribir código |
+| Google Drive | Nodo de n8n | 3 | Copia la plantilla y descarga la nota convertida a PDF | Un servicio externo de PDF: agrega otra pieza y otra cuenta |
+| Gmail | Nodo de n8n | 2.1 | Envía la nota en PDF y el recordatorio al cliente | Telegram: el cliente del taller usa correo y la nota va adjunta |
+| Condicional (If) | Nodo de n8n | 2.4 (flujo 1) y 2.2 (flujo 2) | Decide si existe el folio, si ya se avisó y si pasaron 3 días | Nodo de código: no se escribe código propio |
+| Editar campos (Set) | Nodo de n8n | 3.5 | Calcula importes, separa refacciones de mano de obra y arma la cuenta | Nodo de código: no se escribe código propio |
+| Resumir (Summarize) | Nodo de n8n | 1.1 | Suma refacciones y mano de obra, y junta las líneas de la nota | Nodo de código: no se escribe código propio |
+| Horario (Schedule Trigger) | Nodo de n8n | 1.2 | Arranca el flujo del recordatorio una vez al día | Revisar cada pocos minutos: gasta las 1,000 ejecuciones de la prueba |
 
 ## 3. Decisiones de diseño
 
